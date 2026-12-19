@@ -1,37 +1,61 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="AMANAGE"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0a2540">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AMANAGE">
+<meta name="theme-color" content="#0a2540">
 <title>AMANAGE</title>
-<link id="appIconLink" rel="apple-touch-icon"><link id="faviconLink" rel="icon" type="image/png">
-<script src="https://jsdelivr.net"></script>
+<link id="appIconLink" rel="apple-touch-icon">
+<link id="faviconLink" rel="icon" type="image/png">
 <style>
 :root{--p:#0a2540;--pl:#ebf3fa;--a:#d97706;--d:#dc2626;--s:#16a34a;--w:#128c7e;--bg:#f3f5f8;--c:#fff;--t:#1f2937;--b:#d1d5db}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);line-height:1.5;padding-bottom:36px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",sans-serif;background:var(--bg);color:var(--t);line-height:1.5;padding-bottom:36px}
 .container{max-width:1080px;margin:0 auto;padding:12px}
 .topbar{background:linear-gradient(135deg,#0a2540,#133b63);color:#fff;padding:14px 16px;border-radius:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;background:#0a2540;border:2px solid rgba(255,255,255,.35);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;color:#fff}
-.topbar h1{margin:0;font-size:1.25rem;font-weight:800}.actions{display:flex;flex-wrap:wrap;gap:6px}
-.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}.tab-btn{padding:10px 12px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;cursor:pointer;font-weight:600;font-size:.88rem;white-space:nowrap;flex:1;text-align:center}
-.tab-btn.active{background:var(--p);color:#fff;border-color:var(--p)}.badge{background:var(--d);color:#fff;font-size:.7rem;padding:1px 6px;border-radius:99px;margin-left:4px}
-.sec{display:none}.sec.active{display:block}.card{background:var(--c);border-radius:12px;padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;background:#0a2540;border:2px solid rgba(255,255,255,.35);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem;color:#fff}
+.topbar h1{margin:0;font-size:1.25rem;font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lang-sw{display:inline-flex;background:rgba(255,255,255,.15);border-radius:8px;padding:2px}
+.lang-btn{border:none;background:transparent;color:#fff;padding:4px 8px;font-size:.78rem;font-weight:700;border-radius:6px;cursor:pointer}
+.lang-btn.active{background:#fff;color:var(--p)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto}
+.tab-btn{padding:10px 12px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:10px;cursor:pointer;font-weight:600;font-size:.88rem;white-space:nowrap;flex:1;text-align:center}
+.tab-btn.active{background:var(--p);color:#fff;border-color:var(--p)}
+.badge{background:var(--d);color:#fff;font-size:.7rem;padding:1px 6px;border-radius:99px;margin-left:4px}
+.sec{display:none}.sec.active{display:block}
+.card{background:var(--c);border-radius:12px;padding:15px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:14px}
 .card h2{margin:0 0 12px;font-size:1.02rem;border-bottom:1px solid #eee;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.fg{display:flex;flex-direction:column;gap:4px}.fg.full{grid-column:1/-1}
-label{font-size:.8rem;font-weight:600;color:#374151}input,select{padding:9px;border:1px solid var(--b);border-radius:8px;font-size:16px;width:100%;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.fg{display:flex;flex-direction:column;gap:4px}.fg.full{grid-column:1/-1}
+label{font-size:.8rem;font-weight:600;color:#374151}
+input,select{padding:9px;border:1px solid var(--b);border-radius:8px;font-size:16px;width:100%;background:#fff}
 .btn{padding:9px 13px;border:none;border-radius:8px;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .bp{background:var(--p);color:#fff}.bs{background:var(--s);color:#fff}.bw{background:var(--w);color:#fff}.bwarn{background:var(--a);color:#fff}.bd{background:var(--d);color:#fff}.bl{background:#e5e7eb;color:#1f2937}.bsm{padding:6px 10px;font-size:.8rem}
-table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #e5e7eb;padding:7px;text-align:left;font-size:.86rem}th{background:#f9fafb}
-.tr{text-align:right}.tc{text-align:center}.pbar{background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:.74rem;font-weight:600}.tb{background:#dbeafe;color:#1e40af}.tg{background:#dcfce7;color:#166534}.to{background:#ffedd5;color:#9a3412}.tred{background:#fee2e2;color:#991b1b}.tgr{background:#f3f4f6;color:#374151}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{border:1px solid #e5e7eb;padding:7px;text-align:left;font-size:.86rem}
+th{background:#f9fafb}
+.tr{text-align:right}.tc{text-align:center}
+.pbar{background:#f8fafc;border:1px solid #e2e8f0;padding:12px;border-radius:10px;margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:.74rem;font-weight:600}
+.tb{background:#dbeafe;color:#1e40af}.tg{background:#dcfce7;color:#166534}.to{background:#ffedd5;color:#9a3412}.tred{background:#fee2e2;color:#991b1b}.tgr{background:#f3f4f6;color:#374151}
 .ocr{background:var(--pl);border:1px dashed var(--p);padding:10px;border-radius:8px;margin-bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.ocard{border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}.ohead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px dashed #e5e7eb;padding-bottom:6px;margin-bottom:6px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.mcard{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:18px}
-#toast{visibility:hidden;min-width:220px;background:#0a2540;color:#fff;text-align:center;border-radius:10px;padding:11px 15px;position:fixed;z-index:1000;left:50%;bottom:24px;transform:translateX(-50%);font-size:.88rem}#toast.show{visibility:visible}
+.ocard{border:1px solid #e5e7eb;border-radius:10px;padding:12px;margin-bottom:10px;background:#fff}
+.ohead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:1px dashed #e5e7eb;padding-bottom:6px;margin-bottom:6px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.mcard{background:#fff;border-radius:14px;max-width:460px;width:100%;padding:18px}
+#toast{visibility:hidden;min-width:220px;background:#0a2540;color:#fff;text-align:center;border-radius:10px;padding:11px 15px;position:fixed;z-index:1000;left:50%;bottom:24px;transform:translateX(-50%);font-size:.88rem}
+#toast.show{visibility:visible}
 #printArea{display:none}
 @media print{
-body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{display:block!important;position:absolute;left:0;top:0;background:#fff;color:#000;margin:0 auto}.no-print{display:none!important}
+body *{visibility:hidden}#printArea,#printArea *{visibility:visible}
+#printArea{display:block!important;position:absolute;left:0;top:0;background:#fff;color:#000;margin:0 auto}
+.no-print{display:none!important}
 #printArea.size-a4{width:210mm;padding:14mm;font-size:12pt}
 #printArea.size-a5{width:148mm;padding:9mm;font-size:10pt}#printArea.size-a5 th,#printArea.size-a5 td{padding:4px 5px;font-size:9pt}
 #printArea.size-80mm{width:76mm;padding:3mm;font-size:9pt}#printArea.size-80mm .prow{flex-direction:column;gap:2px}#printArea.size-80mm th,#printArea.size-80mm td{padding:3px 2px;font-size:8.5pt;border-left:none;border-right:none}
@@ -42,48 +66,76 @@ body *{visibility:hidden}#printArea,#printArea *{visibility:visible}#printArea{d
 <body>
 <div class="container no-print">
   <div class="topbar">
-    <div class="brand"><div class="logo">AM</div><div><h1>AMANAGE</h1><small style="opacity:.85">电子开单 · 多维记录 · 团队续约管理</small></div></div>
+    <div class="brand">
+      <div class="logo">AM</div>
+      <div><h1>AMANAGE</h1><small id="subTitle" style="opacity:.85"></small></div>
+    </div>
     <div class="actions">
-      <button class="btn bl bsm" onclick="openProf()">⚙️ 我的名片</button>
-      <button class="btn bl bsm" onclick="expCSV()">导出Excel</button>
-      <button class="btn bwarn bsm" onclick="expBak()">导出备份</button>
-      <button class="btn bl bsm" onclick="document.getElementById('impF').click()">恢复备份</button>
+      <div class="lang-sw">
+        <button class="lang-btn" id="lb-zh" onclick="setLang('zh')">中文</button>
+        <button class="lang-btn" id="lb-en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" id="lb-bm" onclick="setLang('bm')">BM</button>
+      </div>
+      <button class="btn bl bsm" id="btnProf" onclick="openProf()"></button>
+      <button class="btn bl bsm" id="btnCsv" onclick="expCSV()"></button>
+      <button class="btn bwarn bsm" id="btnBak" onclick="expBak()"></button>
+      <button class="btn bl bsm" id="btnImp" onclick="document.getElementById('impF').click()"></button>
       <input type="file" id="impF" accept=".json" style="display:none" onchange="impBak(event)">
     </div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" onclick="swTab('t1',this)">1. 开电子单</button>
-    <button class="tab-btn" onclick="swTab('t2',this)">2. 历史搜索</button>
-    <button class="tab-btn" onclick="swTab('t3',this)">3. ABO/APC 提醒<span id="rBadge" class="badge" style="display:none">0</span></button>
+    <button class="tab-btn active" id="tab1Btn" onclick="swTab('t1',this)"></button>
+    <button class="tab-btn" id="tab2Btn" onclick="swTab('t2',this)"></button>
+    <button class="tab-btn" id="tab3Btn" onclick="swTab('t3',this)"><span id="tab3Txt"></span><span id="rBadge" class="badge" style="display:none">0</span></button>
   </div>
   <div id="t1" class="sec active"><div class="card">
-    <h2><span>新建客户交易单据</span><button class="btn bl bsm" onclick="rstOrd()">清空重填</button></h2>
+    <h2><span id="t1Title"></span><button class="btn bl bsm" id="btnRstOrd" onclick="rstOrd()"></button></h2>
     <div class="ocr">
-      <div><strong>📷 拍照 / 截图识别客户资料</strong><div id="oOcrSt" style="font-size:.8rem;color:var(--p);font-weight:600"></div></div>
-      <div><input type="file" id="oOcrIn" accept="image/*" capture="environment" style="display:none" onchange="runOCR(event,'o')"><button class="btn bp bsm" onclick="document.getElementById('oOcrIn').click()">拍照 / 选图</button></div>
+      <div><strong id="oOcrTit"></strong><div id="oOcrSt" style="font-size:.8rem;color:var(--p);font-weight:600"></div></div>
+      <div><input type="file" id="oOcrIn" accept="image/*" capture="environment" style="display:none" onchange="runOCR(event,'o')"><button class="btn bp bsm" id="btnOOcr" onclick="document.getElementById('oOcrIn').click()"></button></div>
     </div>
     <div class="grid" style="margin-bottom:10px">
-      <div class="fg"><label>从已有会员快速填入</label><select id="qMemSel" onchange="fillFromMem()"><option value="">-- 选择已有 ABO/APC --</option></select></div>
-      <div class="fg"><label>单据编号</label><input type="text" id="oNo"></div>
-      <div class="fg"><label>交易日期</label><input type="date" id="oDate"></div>
-      <div class="fg"><label>标签 (如 Promotion)</label><input type="text" id="oTag" list="tagList" placeholder="Promotion / 日常补货"><datalist id="tagList"><option value="Promotion"><option value="日常补货"><option value="首购套装"></datalist></div>
+      <div class="fg"><label id="lblQMem"></label><select id="qMemSel" onchange="fillFromMem()"></select></div>
+      <div class="fg"><label id="lblONo"></label><input type="text" id="oNo"></div>
+      <div class="fg"><label id="lblODate"></label><input type="date" id="oDate"></div>
+      <div class="fg"><label id="lblOTag"></label><input type="text" id="oTag" list="tagList"><datalist id="tagList"><option value="Promotion"><option value="Restock / 补货"><option value="Starter Set"></datalist></div>
     </div>
     <div class="grid">
-      <div class="fg"><label>客户名字 *</label><input type="text" id="oName" placeholder="客户姓名"></div>
-      <div class="fg"><label>会员号码 (ABO/APC)</label><input type="text" id="oMid" placeholder="非会员留空"></div>
-      <div class="fg"><label>联系方式</label><input type="text" id="oPhone" placeholder="012-3456789"></div>
-      <div class="fg full"><label>送货 / 联络地址</label><input type="text" id="oAddr" placeholder="完整地址"></div>
+      <div class="fg"><label id="lblOName"></label><input type="text" id="oName"></div>
+      <div class="fg"><label id="lblOMid"></label><input type="text" id="oMid"></div>
+      <div class="fg"><label id="lblOPhone"></label><input type="text" id="oPhone"></div>
+      <div class="fg full"><label id="lblOAddr"></label><input type="text" id="oAddr"></div>
     </div>
     <div style="overflow-x:auto;margin-top:12px">
-      <table><thead><tr><th style="min-width:140px">产品名称</th><th style="width:90px">单价(RM)</th><th style="width:70px">数量</th><th style="width:90px">小计(RM)</th><th style="width:45px">删</th></tr></thead><tbody id="iBody"></tbody></table>
+      <table><thead><tr><th id="thProd" style="min-width:140px"></th><th id="thPrice" style="width:90px"></th><th id="thQty" style="width:70px"></th><th id="thSub" style="width:90px"></th><th id="thDel" style="width:45px"></th></tr></thead><tbody id="iBody"></tbody></table>
     </div>
-    <datalist id="pList"><option value="eSpring 益之源净水器"><option value="eSpring 滤芯 (Cartridge)"><option value="Atmosphere Sky 空气清净机"><option value="Nutrilite Double X 综合营养片"><option value="Nutrilite All Plant Protein 蛋白质粉"><option value="Nutrilite Salmon Omega-3 鱼油"><option value="Nutrilite Bio C Plus 维他命C"><option value="BodyKey 营养代餐饮料"><option value="Glister 浓缩漱口水 / 牙膏"><option value="LOC 多用途浓缩清洁剂"></datalist>
-    <div style="margin-top:8px"><button class="btn bl bsm" onclick="addRow()">+ 添加产品行</button></div>
-    <div class="fg full" style="margin-top:10px"><label>订单备注</label><input type="text" id="oNote" placeholder="付款方式、送货时间等..."></div>
-    <div style="text-align:right;margin-top:12px;font-size:1.15rem;font-weight:800;color:var(--p)">总计金额：RM <span id="oTot">0.00</span></div>
+    <datalist id="pList"><option value="eSpring Water Treatment System"><option value="eSpring Cartridge Filter"><option value="Atmosphere Sky Air Treatment"><option value="Nutrilite Double X"><option value="Nutrilite All Plant Protein"><option value="Nutrilite Salmon Omega-3"><option value="Nutrilite Bio C Plus"><option value="BodyKey Meal Replacement"><option value="Glister Multi-Action Toothpaste"><option value="LOC Multi-Purpose Cleaner"></datalist>
+    <div style="margin-top:8px"><button class="btn bl bsm" id="btnAddRow" onclick="addRow()"></button></div>
+    <div class="fg full" style="margin-top:10px"><label id="lblONote"></label><input type="text" id="oNote"></div>
+    <div style="text-align:right;margin-top:12px;font-size:1.15rem;font-weight:800;color:var(--p)"><span id="lblTotTxt"></span> RM <span id="oTot">0.00</span></div>
     <div class="pbar">
-      <div style="display:flex;align-items:center;gap:6px"><label style="margin:0">🖨️ 打印尺寸：</label><select id="pSize" style="width:auto;padding:6px 8px;font-size:.88rem" onchange="savePref()"><option value="size-a4">A4 标准纸</option><option value="size-a5">A5 紧凑纸</option><option value="size-80mm">80mm 小票纸</option><option value="size-58mm">58mm 小票纸</option></select></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn bw" onclick="cpCurWA()">💬 复制WhatsApp账单</button>
-        <button class="btn bs" onclick="saveOrd(false)">仅保存记录</button>
-        <button class="btn bp" onclick="saveOrd(true)">保存并打印</button>
+<script>
+const OK='amanage_orders_v1',MK='amanage_members_v1',PK='amanage_paper_v1',PFK='amanage_prof_v1',LK='amanage_lang_v1';
+let ords=JSON.parse(localStorage.getItem(OK)||'[]'),mems=JSON.parse(localStorage.getItem(MK)||'[]'),prof=JSON.parse(localStorage.getItem(PFK)||'{"name":"","aboNo":"","phone":""}'),lang=localStorage.getItem(LK)||'zh',editIdx=-1;
+
+const I18N={
+zh:{sub:'电子开单 · 多维记录 · 团队续约管理',prof:'⚙️ 我的名片',csv:'导出Excel',bak:'导出备份',imp:'恢复备份',t1:'1. 开电子单',t2:'2. 历史搜索',t3:'3. ABO/APC 提醒',t1Tit:'新建客户交易单据',rst:'清空重填',ocrTit:'📷 拍照 / 截图识别客户资料',ocrBtn:'拍照 / 选图',qMem:'从已有会员快速填入',qMemOpt:'-- 选择已有 ABO/APC --',oNo:'单据编号',oDate:'交易日期',oTag:'标签 (如 Promotion)',oName:'客户名字 *',oMid:'会员号码 (ABO/APC)',oPhone:'联系方式',oAddr:'送货 / 联络地址',thProd:'产品名称',thPrice:'单价(RM)',thQty:'数量',thSub:'小计(RM)',thDel:'删',addRow:'+ 添加产品行',oNote:'订单备注',totTxt:'总计金额：',pSize:'🖨️ 打印尺寸：',waBtn:'💬 复制WhatsApp账单',saveOnly:'仅保存记录',savePrt:'保存并打印',t2Tit:'历史交易记录 & 多条件搜索',rstFlt:'重置筛选',fYear:'年份 (如 2026)',fMon:'月份 (如 February)',fProd:'产品 (如 eSpring)',fTag:'标签 (如 Promotion)',fKey:'客户名 / 会员号 / 单号',rePrt:'重打尺寸：',mFormAdd:'录入团队 ABO / APC 资料',mFormEdit:'修改会员资料',mOcrTit:'📷 拍照 / 截图识别会员资料',mName:'名字 *',mNo:'会员号码 *',mType:'身份 *',mLang:'常用语言 *',mPhone:'手机号',mJoin:'加入日期',mRen:'到期 Renew 日期 *',mAddr:'地址',saveMem:'保存会员资料',t3List:'团队 ABO & APC 名单',optAll:'全部状态',optDue:'即将/已过期',tSchPh:'搜名字/编号...',thMType:'身份/语言',thMName:'名字 & 会员号',thMPhone:'手机 & 地址',thMJoin:'加入日期',thMRen:'Renew到期 & 状态',thMAct:'操作',pfTit:'⚙️ 我的直销商名片设置',pfName:'我的名字 / 称呼',pfNo:'我的 ABO 编号',pfPhone:'我的联系电话',cancel:'取消',save:'保存名片',pSub:'AMWAY 独立直销商 · 客户订购单据',pNo:'单号：',pDate:'日期：',pCust:'客户：',pMid:'会员号：',pTel:'电话：',pAddr:'地址：',pTag:'标签：',pTot:'总计金额：',pNote:'备注：',pSignC:'客户签收：_____________',pSignB:'经手人：',nonMem:'非会员',none:'无',exp:'已过期',dueIn:'剩',days:'天',ok:'正常',ren1y:'+1年',edit:'改',del:'删',copy:'💬 复制',prt:'🖨️ 打印',noRec:'暂无匹配记录',noMem:'暂无匹配会员',sumFmt:(n,t)=>`找到 ${n} 笔 ｜ 合计：RM ${t}`,waTitle:'🧾 *AMANAGE 订购单据*',waNo:'单号',waDate:'日期',waCust:'客户',waMid:'会员号',waTel:'电话',waAddr:'地址',waTot:'总计',waNote:'备注',waBy:'经手人',waContact:'联系'},
+en:{sub:'E-Invoicing · Order Search · ABO/APC Renew',prof:'⚙️ My Profile',csv:'Export CSV',bak:'Backup',imp:'Restore',t1:'1. New Order',t2:'2. Order History',t3:'3. ABO/APC Renew',t1Tit:'Create Customer Order',rst:'Clear',ocrTit:'📷 Scan / Photo Auto-Fill Info',ocrBtn:'Camera / Photo',qMem:'Quick Fill from ABO/APC List',qMemOpt:'-- Select Existing Member --',oNo:'Receipt No.',oDate:'Order Date',oTag:'Tag (e.g. Promotion)',oName:'Customer Name *',oMid:'Member ID (ABO/APC)',oPhone:'Contact No.',oAddr:'Delivery Address',thProd:'Product Name',thPrice:'Unit Price',thQty:'Qty',thSub:'Subtotal',thDel:'Del',addRow:'+ Add Item',oNote:'Order Remarks',totTxt:'Total Amount:',pSize:'🖨️ Paper Size:',waBtn:'💬 Copy WhatsApp Bill',saveOnly:'Save Only',savePrt:'Save & Print',t2Tit:'Order History & Multi-Filter Search',rstFlt:'Reset Filters',fYear:'Year (e.g. 2026)',fMon:'Month (e.g. February)',fProd:'Product (e.g. eSpring)',fTag:'Tag (e.g. Promotion)',fKey:'Name / ID / Receipt No.',rePrt:'Print Size:',mFormAdd:'Add Team ABO / APC Member',mFormEdit:'Edit Member Info',mOcrTit:'📷 Scan / Photo Member Info',mName:'Full Name *',mNo:'Member ID *',mType:'Role *',mLang:'Language *',mPhone:'Phone No.',mJoin:'Join Date',mRen:'Renew Expiry Date *',mAddr:'Address',saveMem:'Save Member',t3List:'Team ABO & APC List',optAll:'All Status',optDue:'Expiring / Expired',tSchPh:'Search name/ID...',thMType:'Role/Lang',thMName:'Name & ID',thMPhone:'Phone & Address',thMJoin:'Join Date',thMRen:'Renew Date & Status',thMAct:'Action',pfTit:'⚙️ My Distributor Profile',pfName:'My Name / Title',pfNo:'My ABO Number',pfPhone:'My Contact No.',cancel:'Cancel',save:'Save Profile',pSub:'AMWAY Independent Business Owner · Customer Receipt',pNo:'Receipt No: ',pDate:'Date: ',pCust:'Customer: ',pMid:'Member ID: ',pTel:'Tel: ',pAddr:'Address: ',pTag:'Tag: ',pTot:'TOTAL AMOUNT:',pNote:'Remarks: ',pSignC:'Customer Sign: _____________',pSignB:'Issued By: ',nonMem:'Non-Member',none:'None',exp:'Expired ',dueIn:'In ',days:'d',ok:'Active',ren1y:'+1 Yr',edit:'Edit',del:'Del',copy:'💬 Copy',prt:'🖨️ Print',noRec:'No matching records found',noMem:'No matching members found',sumFmt:(n,t)=>`Found ${n} orders ｜ Total: RM ${t}`,waTitle:'🧾 *AMANAGE Order Receipt*',waNo:'Receipt No',waDate:'Date',waCust:'Customer',waMid:'Member ID',waTel:'Tel',waAddr:'Address',waTot:'TOTAL',waNote:'Remarks',waBy:'Issued By',waContact:'Contact'},
+bm:{sub:'Invois Digital · Rekod Jualan · Peringatan ABO/APC',prof:'⚙️ Profil Saya',csv:'Eksport CSV',bak:'Sandaran',imp:'Pulihkan',t1:'1. Buat Resit',t2:'2. Carian Rekod',t3:'3. Peringatan ABO/APC',t1Tit:'Cipta Resit Pesanan Pelanggan',rst:'Kosongkan',ocrTit:'📷 Imbas Gambar / Tangkapan Skrin',ocrBtn:'Kamera / Gambar',qMem:'Isi Pantas dari Senarai Ahli',qMemOpt:'-- Pilih ABO/APC Sedia Ada --',oNo:'No. Resit',oDate:'Tarikh',oTag:'Tag (cth. Promotion)',oName:'Nama Pelanggan *',oMid:'No. Ahli (ABO/APC)',oPhone:'No. Telefon',oAddr:'Alamat Penghantaran',thProd:'Nama Produk',thPrice:'Harga Seunit',thQty:'Kuantiti',thSub:'Jumlah',thDel:'Padam',addRow:'+ Tambah Produk',oNote:'Catatan Pesanan',totTxt:'Jumlah Keseluruhan:',pSize:'🖨️ Saiz Kertas:',waBtn:'💬 Salin Bil WhatsApp',saveOnly:'Simpan Sahaja',savePrt:'Simpan & Cetak',t2Tit:'Sejarah Transaksi & Carian Terperinci',rstFlt:'Set Semula',fYear:'Tahun (cth. 2026)',fMon:'Bulan (cth. February)',fProd:'Produk (cth. eSpring)',fTag:'Tag (cth. Promotion)',fKey:'Nama / No. Ahli / Resit',rePrt:'Saiz Cetak:',mFormAdd:'Daftar Ahli Pasukan ABO / APC',mFormEdit:'Kemaskini Maklumat Ahli',mOcrTit:'📷 Imbas Maklumat Ahli',mName:'Nama Penuh *',mNo:'No. Ahli *',mType:'Jenis *',mLang:'Bahasa *',mPhone:'No. Telefon',mJoin:'Tarikh Daftar',mRen:'Tarikh Tamat Renew *',mAddr:'Alamat',saveMem:'Simpan Ahli',t3List:'Senarai Pasukan ABO & APC',optAll:'Semua Status',optDue:'Hampir Tamat / Tamat',tSchPh:'Cari nama/ID...',thMType:'Jenis/Bhs',thMName:'Nama & No. Ahli',thMPhone:'Telefon & Alamat',thMJoin:'Tarikh Daftar',thMRen:'Tarikh Renew & Status',thMAct:'Tindakan',pfTit:'⚙️ Tetapan Profil Pengedar',pfName:'Nama Saya',pfNo:'No. ABO Saya',pfPhone:'No. Telefon Saya',cancel:'Batal',save:'Simpan Profil',pSub:'Pemilik Perniagaan Bebas AMWAY · Resit Pelanggan',pNo:'No. Resit: ',pDate:'Tarikh: ',pCust:'Pelanggan: ',pMid:'No. Ahli: ',pTel:'Tel: ',pAddr:'Alamat: ',pTag:'Tag: ',pTot:'JUMLAH BESAR:',pNote:'Catatan: ',pSignC:'Tandatangan Pelanggan: _________',pSignB:'Disediakan Oleh: ',nonMem:'Bukan Ahli',none:'Tiada',exp:'Tamat ',dueIn:'Baki ',days:' hari',ok:'Aktif',ren1y:'+1 Thn',edit:'Ubah',del:'Padam',copy:'💬 Salin',prt:'🖨️ Cetak',noRec:'Tiada rekod ditemui',noMem:'Tiada ahli ditemui',sumFmt:(n,t)=>`${n} rekod ditemui ｜ Jumlah: RM ${t}`,waTitle:'🧾 *Resit Pesanan AMANAGE*',waNo:'No. Resit',waDate:'Tarikh',waCust:'Pelanggan',waMid:'No. Ahli',waTel:'Tel',waAddr:'Alamat',waTot:'JUMLAH',waNote:'Catatan',waBy:'Disediakan Oleh',waContact:'Hubungi'}
+};
+
+function setLang(l){
+lang=l;localStorage.setItem(LK,l);
+['zh','en','bm'].forEach(k=>document.getElementById('lb-'+k).classList.toggle('active',k===l));
+const t=I18N[l];
+const map={subTitle:'sub',btnProf:'prof',btnCsv:'csv',btnBak:'bak',btnImp:'imp',tab1Btn:'t1',tab2Btn:'t2',tab3Txt:'t3',t1Title:'t1Tit',btnRstOrd:'rst',oOcrTit:'ocrTit',btnOOcr:'ocrBtn',lblQMem:'qMem',lblONo:'oNo',lblODate:'oDate',lblOTag:'oTag',lblOName:'oName',lblOMid:'oMid',lblOPhone:'oPhone',lblOAddr:'oAddr',thProd:'thProd',thPrice:'thPrice',thQty:'thQty',thSub:'thSub',thDel:'thDel',btnAddRow:'addRow',lblONote:'oNote',lblTotTxt:'totTxt',lblPSize:'pSize',btnWA:'waBtn',btnSaveOnly:'saveOnly',btnSavePrt:'savePrt',t2Title:'t2Tit',btnRstFlt:'rstFlt',lblFYear:'fYear',lblFMon:'fMon',lblFProd:'fProd',lblFTag:'fTag',lblFKey:'fKey',lblRePrt:'rePrt',btnRstMem:'rst',mOcrTit:'mOcrTit',btnMOcr:'ocrBtn',lblMName:'mName',lblMNo:'mNo',lblMType:'mType',lblMLang:'mLang',lblMPhone:'mPhone',lblMJoin:'mJoin',lblMRen:'mRen',lblMAddr:'mAddr',btnSaveMem:'saveMem',t3ListTit:'t3List',optAll:'optAll',optDue:'optDue',thMType:'thMType',thMName:'thMName',thMPhone:'thMPhone',thMJoin:'thMJoin',thMRen:'thMRen',thMAct:'thMAct',pfModalTit:'pfTit',lblPfName:'pfName',lblPfNo:'pfNo',lblPfPhone:'pfPhone',btnPfCancel:'cancel',btnPfSave:'save',pSubHeader:'pSub',pLblNo:'pNo',pLblDate:'pDate',pLblCust:'pCust',pLblMid:'pMid',pLblTel:'pTel',pLblAddr:'pAddr',pLblTag:'pTag',pThProd:'thProd',pThPrice:'thPrice',pThQty:'thQty',pThSub:'thSub',pLblTot:'pTot',pLblNote:'pNote',pSignCust:'pSignC',pSignBy:'pSignB'};
+Object.keys(map).forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=t[map[id]];});
+document.getElementById('mFormT').textContent=editIdx>=0?t.mFormEdit:t.mFormAdd;
+document.getElementById('tSch').placeholder=t.tSchPh;
+refDrop();renOrds();renMems();
+}
+function genIcon(){const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');x.fillStyle='#0a2540';x.fillRect(0,0,512,512);x.strokeStyle='rgba(255,255,255,.2)';x.lineWidth=12;x.strokeRect(28,28,456,456);x.fillStyle='#fff';x.font='900 210px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('AM',256,268);const u=c.toDataURL('image/png');document.getElementById('appIconLink').href=u;document.getElementById('faviconLink').href=u;}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.className='show';setTimeout(()=>t.className='',2500);}
+window.onload=()=>{genIcon();const sp=localStorage.getItem(PK)||'size-a4';document.getElementById('pSize').value=sp;document.getElementById('hPSize').value=sp;rstOrd();setLang(lang);};
+function openProf(){document.getElementById('pfName').value=prof.name||'';document.getElementById('pfNo').value=prof.aboNo||'';document.getElementById('pfPhone').value=prof.phone||'';document.getElementById('pModal').classList.add('show');}
+function closeProf(){document.getElementById('pModal').classList.remove('show');}
