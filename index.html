@@ -17,8 +17,9 @@
 .bdg{background:var(--d);color:#fff;font-size:.7rem;padding:1px 6px;border-radius:99px;margin-left:4px}
 .sec{display:none}.sec.on{display:block}.card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:12px}
 .card h2{margin:0 0 12px;font-size:1rem;border-bottom:1px solid #eee;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.fg{display:flex;flex-direction:column;gap:4px}.full{grid-column:1/-1}
-label{font-size:.8rem;font-weight:600;color:#374151}input,select{padding:9px;border:1px solid var(--b);border-radius:8px;font-size:16px;width:100%;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}.fg{display:flex;flex-direction:column;gap:4px;min-width:0}.full{grid-column:1/-1}
+label{font-size:.8rem;font-weight:600;color:#374151}
+input,select{padding:9px;border:1px solid var(--b);border-radius:8px;font-size:16px;width:100%;min-width:0;max-width:100%;display:block;background:#fff;-webkit-appearance:none;min-height:40px}
 .btn{padding:9px 12px;border:none;border-radius:8px;font-size:.86rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
 .bp{background:var(--p);color:#fff}.bs{background:var(--s);color:#fff}.bw{background:var(--w);color:#fff}.ba{background:var(--a);color:#fff}.bd{background:var(--d);color:#fff}.bl{background:#e5e7eb;color:#1f2937}.sm{padding:5px 9px;font-size:.78rem}
 table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #e5e7eb;padding:6px;text-align:left;font-size:.85rem}th{background:#f9fafb}
@@ -81,4 +82,3 @@ body *{visibility:hidden}#prt,#prt *{visibility:visible}#prt{display:block!impor
     </div>
   </div></div>
   <div id="s2" class="sec"><div class="card">
-    <h2><span id="h2T">历史交易记录 & 多条件搜索</span><button class="btn bl sm" id="bRstF" onclick="rstF()">重置筛选</button></h2>
